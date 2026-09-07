@@ -72,6 +72,15 @@ export const albums = [
   },
   {
     tab: "labels",
+    title: "PERX",
+    label: "Paradoxy",
+    year: "2025",
+    style: "Acid Techno, Electro, Breaks",
+    cover: "/fotos/albums/perx.jpg",
+    url: "https://paradoxy.bandcamp.com/album/perx",
+  },
+  {
+    tab: "labels",
     title: "O Serviço",
     label: "Diffuse Reality",
     year: "2025",

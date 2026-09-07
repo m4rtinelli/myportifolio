@@ -2,7 +2,6 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { FirstPersonCameraControl } from "./modules/firstPersonControls.js";
 
-import GUI from "lil-gui";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
@@ -17,6 +16,7 @@ import { StudioPanel } from "./modules/studioModal.js";
 import { ProximityZones } from "./modules/proximity.js";
 import { SecretRoom } from "./modules/secretRoom.js";
 import { WorldManager } from "./modules/worlds.js";
+import { RecordSleeve } from "./modules/recordSleeve.js";
 
 import Stats from "stats.js";
 
@@ -104,6 +104,23 @@ let foundIntersectionVinil = false;
  */
 let activeInteraction = null;
 
+/*
+ * Onde a capa do PERX fica no quarto.
+ *
+ * Numeros acertados na mao, com sliders temporarios, e trazidos para ca. O
+ * painel saiu depois que a posicao ficou boa; para mexer de novo e mais
+ * rapido editar aqui do que voltar com ele.
+ *
+ * A inclinacao e quase -PI/2 (deitado), mas nao exatamente: o disco fica com
+ * uma ponta levemente levantada, como um vinil largado no sofa de verdade.
+ */
+const PERX_PLACEMENT = {
+  position: [0.58, 1.18, -3.11],
+  spin: -0.36159, // giro em torno da vertical
+  tilt: -1.53079, // -PI/2 seria perfeitamente deitado
+  trim: 0.17, // margem branca da foto do Bandcamp em volta da capa
+};
+
 /* Hasteados para nao criar objeto novo a cada frame no loop de render. */
 const RAY_INTERACTIONS = {
   prateleira: { modal: "musicModal", prompt: "Press F to hear my music" },
@@ -166,9 +183,6 @@ const loadingManager = new THREE.LoadingManager(() => {
   }, Math.max(0, MIN_LOADER_MS - elapsed));
 });
 
-// Debug
-const gui = new GUI();
-
 // Canvas
 const canvas = document.querySelector(".webgl");
 
@@ -210,8 +224,6 @@ scene.background = environmentMap;
 scene.environment = environmentMap;
 
 // ------------
-
-// GUI
 
 /**
  * Sizes
@@ -437,6 +449,33 @@ document.getElementById("enterButton").addEventListener("click", () => {
          * Spawn na altura dos olhos, olhando reto para frente: o alvo do
          * lookAt usa o mesmo Y da camera, entao nao ha inclinacao nenhuma.
          */
+        /*
+         * Capa do PERX no quarto: um disco feito em codigo, para nao ter que
+         * reexportar o .glb inteiro por causa de um lancamento novo. Posicao
+         * e giro saem do PERX_PLACEMENT, la em cima.
+         */
+/*
+         * A capa copia o tamanho de um disco que ja esta no quarto, medido na
+         * hora. Os discos do modelo tem 0.487 m de lado — nao e a medida de
+         * um 12" de verdade (0.305 m), entao seguir o modelo e o unico jeito
+         * de ficar igual aos vizinhos.
+         *
+         * Todos os discos do quarto tem o mesmo tamanho; qualquer um serve
+         * de referencia aqui.
+         */
+const perxSleeve = new RecordSleeve({
+          cover: "/fotos/records/perx.jpg",
+        }).attachTo(gltf.scene);
+
+        // O tamanho sai do proprio modelo, nao de um numero copiado: se voce
+        // reescalar os discos no Blender, a capa acompanha.
+        perxSleeve.matchSize(gltf.scene, "advent_record");
+        perxSleeve.setWorldPosition(...PERX_PLACEMENT.position);
+        perxSleeve.setTrim(PERX_PLACEMENT.trim);
+        perxSleeve.mesh.rotation.y = PERX_PLACEMENT.spin;
+        perxSleeve.mesh.rotation.x = PERX_PLACEMENT.tilt;
+
+
         // As paredes da galeria usam o mesmo material do quarto.
         secretRoom.applyRoomSurfaces(gltf.scene);
 
@@ -504,85 +543,6 @@ document.getElementById("enterButton").addEventListener("click", () => {
           }
         });
 
-        /*
-         * Luz de galeria e dificil de acertar no escuro: estes controles
-         * deixam calibrar andando pela sala.
-         */
-        const galleryFolder = gui.addFolder("Gallery light");
-        galleryFolder.close();
-
-        /*
-         * Cor sempre por string hex, nunca ligada direto no THREE.Color.
-         *
-         * Com o color management do three ligado, o Color guarda os
-         * componentes ja convertidos para linear. O lil-gui le .r/.g/.b crus,
-         * entao ligado direto ele mostraria um swatch lavado e gravaria
-         * valores linearizados por cima — a cor ia derivando a cada mexida.
-         * Indo e voltando por hex, os dois lados falam sRGB.
-         */
-        const addColor = (label, source, apply) => {
-          const proxy = { hex: `#${source.getHexString()}` };
-          galleryFolder.addColor(proxy, "hex").name(label).onChange(apply);
-          return proxy;
-        };
-
-        /*
-         * Nao ha mais spot: quem ilumina a sala sao as proprias obras, pelos
-         * dois planos aditivos de cada uma. Os controles aqui mexem nos
-         * uniforms compartilhados por todos os derrames de uma vez.
-         */
-        const glowSettings = {
-          parede: secretRoom.glows[0].material.uniforms.uOpacity.value,
-          chao: secretRoom.glows[1].material.uniforms.uOpacity.value,
-          desfoque: secretRoom.glows[0].material.uniforms.uBlur.value,
-          alcance: secretRoom.glows[1].material.uniforms.uFalloff.value,
-        };
-
-        /* Os planos alternam parede/chao na lista, entao o par (indice % 2)
-           diz qual e qual sem precisar guardar duas listas. */
-        const applyToGlows = (uniform, mode) => (value) =>
-          secretRoom.glows.forEach((glow, index) => {
-            if (mode === undefined || index % 2 === mode) {
-              glow.material.uniforms[uniform].value = value;
-            }
-          });
-
-        galleryFolder.add(glowSettings, "parede", 0, 2, 0.01).name("brilho na parede")
-          .onChange(applyToGlows("uOpacity", 0));
-        galleryFolder.add(glowSettings, "chao", 0, 2, 0.01).name("brilho no chao")
-          .onChange(applyToGlows("uOpacity", 1));
-        galleryFolder.add(glowSettings, "desfoque", 0, 0.15, 0.005).name("desfoque")
-          .onChange(applyToGlows("uBlur"));
-        galleryFolder.add(glowSettings, "alcance", 0.5, 6, 0.1).name("alcance no chao")
-          .onChange(applyToGlows("uFalloff", 1));
-
-        const floorColor = addColor("chao", secretRoom.floor.material.color,
-          (hex) => secretRoom.floor.material.color.set(hex));
-
-        /*
-         * Acertar a luz e ir e voltar entre o navegador e o editor. Este
-         * botao imprime os valores no formato das constantes do
-         * secretRoom.js, para colar la sem transcrever na mao.
-         */
-        galleryFolder.add(
-          {
-            log: () =>
-              [
-                "// secretRoom.js",
-                `const AMBIENT_COLOR = 0x${ambientColor.hex.slice(1)};`,
-                `const AMBIENT_INTENSITY = ${secretRoom.ambient.intensity};`,
-                `const BOUNCE_SKY = 0x${bounceSky.hex.slice(1)};`,
-                `const BOUNCE_GROUND = 0x${ceilingColor.hex.slice(1)};`,
-                `const BOUNCE_INTENSITY = ${secretRoom.bounce.intensity};`,
-                `const GLOW_WALL_OPACITY = ${glowSettings.parede};`,
-                `const GLOW_FLOOR_OPACITY = ${glowSettings.chao};`,
-                `const GLOW_BLUR = ${glowSettings.desfoque};`,
-                `const GLOW_FLOOR_FALLOFF = ${glowSettings.alcance};`,
-                `const FLOOR_COLOR = 0x${floorColor.hex.slice(1)};`,
-              ].forEach((line) => console.log(line)),
-          },
-          "log"
-        ).name("copiar valores");
 
         // Posiciona a camera, liga os colliders e so entao liga o controle
         // — o setter `enabled` guarda o euler atual, e ligar antes de mover
