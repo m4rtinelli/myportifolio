@@ -25,10 +25,10 @@ export const projects = [
     role: "Motion Designer, Video Editor", 
     description: "In 2026 I joined Colírio communication team as a motion designer for the Everest brand. The project involved creating a series of campaigns and animations to enhance the brand's communication identity.", 
     media: [
-      "/videos/everest/06.png",
+      "/videos/everest/06.webp",
       "/videos/everest/Reels_Conceito_1000x1500.mp4",
       "/videos/everest/Niva_Gelo_Final_3.mp4",
-      "/videos/everest/04.png",
+      "/videos/everest/04.webp",
     ],
   },
   {
