@@ -63,6 +63,7 @@ header a:hover {
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 24px;
   max-width: 1600px;
+  box-sizing: border-box;
   width: 100%;
   margin: 0 auto;
   padding: 2rem;
