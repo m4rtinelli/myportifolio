@@ -23,7 +23,7 @@ export const projects = [
     client: "Everest", 
     year: "2026", 
     role: "Motion Designer, Video Editor", 
-    description: "In 2026 I joined Colírio communication team as a motion designer for the Everest brand. The project involved creating a series of campaigns and animations to enhance the brand's communication identity.", 
+    description: "In 2026 I joined the Colírio communication team as a motion designer for the Everest brand. The project involved creating a series of campaigns and animations to enhance the brand's communication identity.", 
     media: [
       "/videos/everest/06.webp",
       "/videos/everest/Reels_Conceito_1000x1500.mp4",
@@ -38,7 +38,7 @@ export const projects = [
     client: "Outermost Records", // TODO: confirmar
     year: "2023", // TODO
     role: "Motion Designer", // TODO: ex. "Identidade em movimento e promos"
-    description: "Moving visual identity for Outermost Records while studying motion design at Aprender Design. This case was a highlight and later atteched to aprender design students work page.", // TODO
+    description: "Moving visual identity for Outermost Records, created while studying motion design at Aprender Design. This case was a highlight and was later featured on Aprender Design's student work page.", // TODO
     media: [
       "/videos/OMR MOTION 2 (BW).mp4",
       "/videos/omr final reel art.mp4",
@@ -66,7 +66,7 @@ export const projects = [
     client: "Anddy Williams", 
     year: "2026", 
     role: "Motion Designer", 
-    description: "Animated Motions design for the agenda of Anddy Williams designed by Joyce Kiesel", 
+    description: "Motion design for Anddy Williams' agenda, designed by Joyce Kiesel", 
     media: ["/videos/Anddy_Agenda.mp4"],
   },
   {
@@ -76,7 +76,7 @@ export const projects = [
     client: "Under Division", 
     year: "2026",
     role: "Animated flyer",
-    description: "Recreated a 2D flyer in a 3D environment with physics interaction in the logotype", 
+    description: "Recreated a 2D flyer in a 3D environment with physics interaction on the logotype", 
     media: ["/videos/UD_FLYER.mp4"],
   },
   {
@@ -116,7 +116,7 @@ export const projects = [
     client: "EVOÉ",
     year: "2025", 
     role: "Motion Designer", 
-    description: "Animated Website introduction, Logotype animation and Figma prototype for development", 
+    description: "Animated website introduction, logotype animation and Figma prototype for development", 
     media: ["/videos/evoe.mp4"],
   },
   {
@@ -126,7 +126,7 @@ export const projects = [
     client: "Paper Thin Films", // TODO
     year: "2025", // TODO
     role: "Motion Designer", // TODO
-    description: "Animated logotype for Paper Thin Films's movies introductions", // TODO
+    description: "Animated logotype for Paper Thin Films' movie introductions", // TODO
     media: ["/videos/Paper-thin-logo-5.mp4"],
   },
   {
