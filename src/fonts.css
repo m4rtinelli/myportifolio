@@ -8,8 +8,25 @@
   src: url("../fonts/Junicode/Junicode.ttf");
 }
 
+/* Sem estas duas o browser inventava o negrito e o italico. */
+@font-face {
+  font-family: "Junicode";
+  font-weight: bold;
+  src: url("../fonts/Junicode/Junicode-Bold.ttf");
+}
+
+@font-face {
+  font-family: "Junicode";
+  font-style: italic;
+  src: url("../fonts/Junicode/Junicode-Italic.ttf");
+}
+
 @font-face {
   font-family: "Junicode Bold Italic";
+  /* O arquivo ja e negrito e italico; sem declarar, o browser inclinava e
+     engrossava tudo uma segunda vez. */
+  font-weight: bold;
+  font-style: italic;
   src: url("../fonts/Junicode/Junicode-BoldItalic.ttf");
 }
 
