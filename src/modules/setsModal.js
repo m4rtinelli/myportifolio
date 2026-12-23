@@ -9,6 +9,12 @@
  */
 export const sets = [
   {
+    title: "Paradoxy w/ Martinelli",
+    host: "rbl.media",
+    year: "2026",
+    url: "https://soundcloud.com/rblmedia/paradoxy-w-martinelli-brl",
+  },
+  {
     title: "406: Martinelli",
     host: "Troally",
     year: "2025",
@@ -21,6 +27,12 @@ export const sets = [
     url: "https://soundcloud.com/strangebutdancemusic/strange-but-dance-music-192-martinelli",
   },
   {
+    title: "Live Set — Goma Room x DJ Stingray",
+    host: "Goma Room",
+    year: "2024",
+    url: "https://soundcloud.com/hernique/martinelli-goma-room-x-dj-stingray-live-set",
+  },
+  {
     title: "Live Recorded — Shadow at Nin92wo Festival",
     host: "Nin92wo",
     year: "2024",
@@ -31,6 +43,12 @@ export const sets = [
     host: "Under Division",
     year: "2020",
     url: "https://soundcloud.com/under-division/under-division-podcast-17-martinelli",
+  },
+  {
+    title: "Live Set — ODD + Bassiani",
+    host: "ODD + Bassiani",
+    year: "2019",
+    url: "https://soundcloud.com/hernique/martinelli-oddbassiani-live-set",
   },
 ];
 
