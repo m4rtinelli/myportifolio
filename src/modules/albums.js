@@ -10,13 +10,16 @@
  * `label`, `year` e `style` sao opcionais: vazios, a linha some em vez
  * de mostrar um rotulo sem valor. Obrigatorios mesmo sao title, cover e url.
  *
+ * Use espaço e hífen comuns: o espaço inseparável da Junicode Bold Italic é
+ * uns 7x mais largo que o normal, e colar texto do Bandcamp costuma trazê-lo.
+ *
  * A ordem da lista é a ordem na tela: hoje vai do mais recente para o mais
  * antigo, então um lançamento novo entra no topo.
  */
 export const albums = [
   {
     tab: "self-releases",
-    title: "Martinelli ‑ MPC TRAXX VOL.1",
+    title: "Martinelli - MPC TRAXX VOL.1",
     year: "2026",
     style: "Acid, Breakbeat, Electro, Industrial, Techno",
     cover: "/fotos/albums/mpc-traxx-vol-1.jpg",
@@ -24,15 +27,15 @@ export const albums = [
   },
   {
     tab: "self-releases",
-    title: "Marta ‑ Nossas Histórias",
+    title: "Marta - Nossas Histórias",
     year: "2025",
-    style: "Beats, Instrumental, Hip Hop",
+    style: "Beats, Instrumental, Hip Hop",
     cover: "/fotos/albums/nossas-historias.png",
     url: "https://martinelli.bandcamp.com/album/nossas-hist-rias",
   },
   {
     tab: "self-releases",
-    title: "Martinelli ‑ Raw Cuts",
+    title: "Martinelli - Raw Cuts",
     year: "2023",
     style: "Techno",
     cover: "/fotos/albums/rawcuts.jpg",
@@ -40,7 +43,7 @@ export const albums = [
   },
   {
     tab: "self-releases",
-    title: "Martinelli ‑ Minha Vida",
+    title: "Martinelli - Minha Vida",
     year: "2023",
     style: "Electro, Techno, Acid",
     cover: "/fotos/albums/minha vida.jpg",
@@ -48,7 +51,7 @@ export const albums = [
   },
   {
     tab: "self-releases",
-    title: "Martinelli ‑ Programmin'",
+    title: "Martinelli - Programmin'",
     year: "2022",
     style: "Electro, Techno",
     cover: "/fotos/albums/programmin.jpg",
@@ -56,7 +59,7 @@ export const albums = [
   },
   {
     tab: "self-releases",
-    title: "Martinelli ‑ Ducentésimo Dia",
+    title: "Martinelli - Ducentésimo Dia",
     year: "2020",
     style: "Techno",
     cover: "/fotos/albums/ducentesimo.jpg",
@@ -64,7 +67,7 @@ export const albums = [
   },
   {
     tab: "self-releases",
-    title: "Martinelli ‑ Talvez Numa Segunda Vinda",
+    title: "Martinelli - Talvez Numa Segunda Vinda",
     year: "2019",
     style: "Electro, Ambient, Techno",
     cover: "/fotos/albums/Talvez.jpg",
@@ -72,7 +75,7 @@ export const albums = [
   },
   {
     tab: "self-releases",
-    title: "Martinelli ‑ NINE O'NINE",
+    title: "Martinelli - NINE O'NINE",
     year: "2019",
     style: "Acid Techno, Acid, Techno",
     cover: "/fotos/albums/909.jpg",
@@ -125,16 +128,16 @@ export const albums = [
   },
   {
     tab: "labels",
-    title: "Martinelli ‑ Private Dealer",
+    title: "Martinelli - Private Dealer",
     label: "Nice & Deadly",
     year: "2022",
-    style: "Electro, Detroit Techno, TechnoBass",
+    style: "Electro, Detroit Techno, TechnoBass",
     cover: "/fotos/albums/privatedealer.jpg",
     url: "https://martinelli.bandcamp.com/album/nd016-private-dealer",
   },
   {
     tab: "labels",
-    title: "Voltags ‑ Chaos Center",
+    title: "Voltags - Chaos Center",
     label: "GATS",
     year: "2022",
     style: "",
@@ -152,7 +155,7 @@ export const albums = [
   },
   {
     tab: "labels",
-    title: "Data Assault ‑ Black Earth EP",
+    title: "Data Assault - Black Earth EP",
     label: "Nice & Deadly",
     year: "2021",
     style: "Acid, Electro",
@@ -188,7 +191,7 @@ export const albums = [
   },
   {
     tab: "labels",
-    title: "Perrelli ft. Nora ‑ Ai Que Raiva (Remixes)",
+    title: "Perrelli ft. Nora - Ai Que Raiva (Remixes)",
     label: "Zona EXP.",
     year: "2020",
     style: "Electro",
@@ -233,7 +236,7 @@ export const albums = [
   },
   {
     tab: "labels",
-    title: "Radioworkers ‑ Dixava",
+    title: "Radioworkers - Dixava",
     label: "777 Recordings",
     year: "2018",
     style: "",
