@@ -33,7 +33,7 @@ const CD_SHELVES = [0.88, 1.25];
 const TOP = 1.62;
 
 /* A cena é um pouco maior que o real: os discos do modelo têm 0.487. */
-const RECORD_SIZE = 0.46;
+const RECORD_SIZE = 0.487;
 const CD_SIZE = 0.21;
 
 const RECORD_THICKNESS = 0.01;
@@ -240,11 +240,14 @@ export class DiscographyShelf {
       color: isRecord(album) ? 0xd8d4ca : 0x1a1a1a,
       roughness: 0.6,
     });
-    const front = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.55 });
+    const front = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.62 });
 
-    this.loader.load(encodeURI(album.cover), (texture) => {
+    const { image, trim } = album.sleeve ?? { image: album.cover, trim: 0 };
+    this.loader.load(encodeURI(image), (texture) => {
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = 4;
+      texture.repeat.setScalar(1 - trim * 2);
+      texture.offset.setScalar(trim);
       front.map = texture;
       front.color.set(0xffffff);
       front.needsUpdate = true;

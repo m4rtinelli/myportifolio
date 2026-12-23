@@ -17,9 +17,19 @@
  * lancamento como vinil na estante do quarto (discographyShelf.js). Sem ele,
  * o lancamento aparece la como CD.
  *
+ * `sleeve` tambem e opcional: outra imagem, com corte, so para o disco no
+ * quarto. Sem ele a estante usa `cover`.
+ *
  * A ordem da lista é a ordem na tela: hoje vai do mais recente para o mais
  * antigo, então um lançamento novo entra no topo.
  */
+/*
+ * A capa do PERX nos discos do quarto: o do sofa (script.js) e o da estante.
+ * A foto do Bandcamp tem margem branca em volta da capa; `trim` e a fracao
+ * cortada de cada lado. O modal continua com a miniatura de `cover`.
+ */
+export const PERX_SLEEVE = { image: "/fotos/records/perx.jpg", trim: 0.17 };
+
 export const albums = [
   {
     tab: "self-releases",
@@ -93,6 +103,7 @@ export const albums = [
     year: "2025",
     style: "Acid Techno, Electro, Breaks",
     cover: "/fotos/albums/perx.jpg",
+    sleeve: PERX_SLEEVE,
     url: "https://paradoxy.bandcamp.com/album/perx",
   },
   {
