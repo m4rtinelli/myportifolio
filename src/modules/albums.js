@@ -16,6 +16,14 @@
 export const albums = [
   {
     tab: "self-releases",
+    title: "Martinelli ‑ MPC TRAXX VOL.1",
+    year: "2026",
+    style: "Acid, Breakbeat, Electro, Industrial, Techno",
+    cover: "/fotos/albums/mpc-traxx-vol-1.jpg",
+    url: "https://martinelli.bandcamp.com/album/mpc-traxx-vol-1",
+  },
+  {
+    tab: "self-releases",
     title: "Marta ‑ Nossas Histórias",
     year: "2025",
     style: "Beats, Instrumental, Hip Hop",
