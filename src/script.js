@@ -18,6 +18,8 @@ import { SecretRoom } from "./modules/secretRoom.js";
 import { WorldManager } from "./modules/worlds.js";
 import { RecordSleeve } from "./modules/recordSleeve.js";
 import { DiscographyShelf } from "./modules/discographyShelf.js";
+import { fixStudioMonitors } from "./modules/studioMonitors.js";
+import { addStudioRack } from "./modules/studioRack.js";
 import { albums, PERX_SLEEVE } from "./modules/albums.js";
 
 import Stats from "stats.js";
@@ -277,7 +279,7 @@ const proximityZones = new ProximityZones(camera, [
       "VIRUS",
       "dx7",
     ],
-    radius: 1.3, // em unidades de mundo; o raycast antigo usava far = 2
+    radius: 1.6, // em unidades de mundo, ate o instrumento mais proximo
     facing: 0.35, // produto escalar minimo: ~70 graus para cada lado
     world: "main",
     modal: "studioModal",
@@ -480,6 +482,10 @@ const perxSleeve = new RecordSleeve({
         // Troca a estante de madeira do .glb pela de concreto, com os discos
         // do albums.js.
         new DiscographyShelf(albums).replaceIn(gltf.scene);
+
+        // O estudio: textura dos monitores, e o rack da Apollo sob a mesa.
+        fixStudioMonitors(gltf.scene);
+        addStudioRack(gltf.scene);
 
         // As paredes da galeria usam o mesmo material do quarto.
         secretRoom.applyRoomSurfaces(gltf.scene);
