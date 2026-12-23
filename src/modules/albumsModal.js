@@ -45,6 +45,7 @@ export class AlbumShelf {
     [
       ["Title", album.title],
       ["Label", album.label],
+      ["Format", album.format],
       ["Year", album.year],
       ["Style", album.style],
     ]
