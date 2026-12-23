@@ -173,6 +173,11 @@ export class PlayHandler {
       this.player.setBuffer(buffer);
       this.player.setLoop(true);
       this.player.setVolume(this.muted ? 0 : this.DEFAULT_VOLUME);
+
+      // Um set comecou enquanto a faixa baixava: ela fica pronta, mas parada,
+      // e a barra continua com o set.
+      if (this.external) return;
+
       this.player.play();
       this._setStatus(name);
       this._syncPlayButton();
@@ -192,6 +197,7 @@ export class PlayHandler {
       },
       undefined,
       () => {
+        if (this.external) return;
         this._setStatus(`unavailable — ${name}`);
         this._syncPlayButton();
       }
