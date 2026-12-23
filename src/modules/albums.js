@@ -1,5 +1,5 @@
 /**
- * Fonte única do modal "Press F to check my music".
+ * Fonte única do modal "Press F to see my discography".
  *
  * Para publicar um lançamento novo basta acrescentar um objeto aqui — a
  * linha inteira (capa, infos e botão de compra) é montada a partir disso.
@@ -12,6 +12,10 @@
  *
  * Use espaço e hífen comuns: o espaço inseparável da Junicode Bold Italic é
  * uns 7x mais largo que o normal, e colar texto do Bandcamp costuma trazê-lo.
+ *
+ * `format` tambem e opcional: '12" vinyl' mostra a linha no modal e poe o
+ * lancamento como vinil na estante do quarto (discographyShelf.js). Sem ele,
+ * o lancamento aparece la como CD.
  *
  * A ordem da lista é a ordem na tela: hoje vai do mais recente para o mais
  * antigo, então um lançamento novo entra no topo.
@@ -30,7 +34,7 @@ export const albums = [
     title: "Marta - Nossas Histórias",
     year: "2025",
     style: "Beats, Instrumental, Hip Hop",
-    cover: "/fotos/albums/nossas-historias.png",
+    cover: "/fotos/albums/nossas-historias.jpg",
     url: "https://martinelli.bandcamp.com/album/nossas-hist-rias",
   },
   {
@@ -84,6 +88,7 @@ export const albums = [
   {
     tab: "labels",
     title: "PERX",
+    format: '12" vinyl',
     label: "Paradoxy",
     year: "2025",
     style: "Acid Techno, Electro, Breaks",
@@ -146,6 +151,16 @@ export const albums = [
   },
   {
     tab: "labels",
+    title: "A.C.A.B. V.A",
+    format: '12" vinyl',
+    label: "777 Recordings",
+    year: "2021",
+    style: "Acid, Breakbeat, Electro, House, Techno",
+    cover: "/fotos/albums/acab-777-1312.jpg",
+    url: "https://777recs.bandcamp.com/album/a-c-a-b-777-1312-2",
+  },
+  {
+    tab: "labels",
     title: "Kengaral Eletrohits Vol. 1 & 2",
     label: "MambaRec",
     year: "2021",
@@ -164,7 +179,8 @@ export const albums = [
   },
   {
     tab: "labels",
-    title: "Negative Union (split 12\")",
+    title: "Negative Union (split)",
+    format: '12" vinyl',
     label: "Program And Control",
     year: "2021",
     style: "Electro",
@@ -173,7 +189,8 @@ export const albums = [
   },
   {
     tab: "labels",
-    title: "Spiral Signals (12\")",
+    title: "Spiral Signals",
+    format: '12" vinyl',
     label: "Abusive Records",
     year: "2021",
     style: "",
@@ -237,6 +254,7 @@ export const albums = [
   {
     tab: "labels",
     title: "Radioworkers - Dixava",
+    format: '12" vinyl',
     label: "777 Recordings",
     year: "2018",
     style: "",

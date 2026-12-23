@@ -326,7 +326,7 @@ p {
 .album-info > span,
 .set-info > span {
   display: grid;
-  grid-template-columns: 3.2em minmax(0, 1fr);
+  grid-template-columns: 3.8em minmax(0, 1fr);
 }
 
 .info-sub {

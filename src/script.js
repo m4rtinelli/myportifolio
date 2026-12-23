@@ -17,6 +17,8 @@ import { ProximityZones } from "./modules/proximity.js";
 import { SecretRoom } from "./modules/secretRoom.js";
 import { WorldManager } from "./modules/worlds.js";
 import { RecordSleeve } from "./modules/recordSleeve.js";
+import { DiscographyShelf } from "./modules/discographyShelf.js";
+import { albums } from "./modules/albums.js";
 
 import Stats from "stats.js";
 
@@ -123,7 +125,7 @@ const PERX_PLACEMENT = {
 
 /* Hasteados para nao criar objeto novo a cada frame no loop de render. */
 const RAY_INTERACTIONS = {
-  prateleira: { modal: "musicModal", prompt: "Press F to hear my music" },
+  prateleira: { modal: "musicModal", prompt: "Press F to see my discography" },
   vinil: { modal: "setsModal", prompt: "Press F to hear my sets" },
 };
 
@@ -476,6 +478,10 @@ const perxSleeve = new RecordSleeve({
         perxSleeve.mesh.rotation.x = PERX_PLACEMENT.tilt;
 
 
+        // Troca a estante de madeira do .glb pela de concreto, com os discos
+        // do albums.js.
+        new DiscographyShelf(albums).replaceIn(gltf.scene);
+
         // As paredes da galeria usam o mesmo material do quarto.
         secretRoom.applyRoomSurfaces(gltf.scene);
 
@@ -619,12 +625,7 @@ const tick = () => {
   foundIntersectionVinil = false;
 
   intersects.forEach((intersect) => {
-    if (
-      intersect.object.name.includes("prateleira_cima") ||
-      intersect.object.name.includes("lateral_direita") ||
-      intersect.object.name.includes("lateral_esquerda") ||
-      intersect.object.name.includes("ESTANTE_2_EMPT")
-    ) {
+    if (intersect.object.name === "discography_hitbox") {
       foundIntersectionPrateleira = true;
     }
     if (intersect.object.name.includes("MIXER_e_vinil")) {
