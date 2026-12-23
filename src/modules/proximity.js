@@ -13,9 +13,10 @@ import * as THREE from "three";
  * então o gatilho perdoa a mira sem virar um gatilho mágico que dispara de
  * costas.
  *
- * A âncora é o centro da caixa que envolve os meshes da zona, calculada uma
- * vez quando o modelo carrega. Assim nada aqui tem coordenada fixa: mexer os
- * objetos no Blender move a zona junto.
+ * Cada mesh da zona tem a sua âncora, no centro dele, calculada uma vez
+ * quando o modelo carrega; vale a mais próxima. Um centro só para todos
+ * cairia no ar, no meio da sala, quando os objetos estão espalhados. Assim
+ * nada aqui tem coordenada fixa: mexer os objetos no Blender move a zona.
  */
 export class ProximityZones {
   /**
@@ -25,7 +26,7 @@ export class ProximityZones {
    */
   constructor(camera, zones) {
     this.camera = camera;
-    this.zones = zones.map((zone) => ({ facing: 0.35, ...zone, anchor: null }));
+    this.zones = zones.map((zone) => ({ facing: 0.35, ...zone, anchors: [] }));
 
     /*
      * Mundo ativo. Uma zona com `world` so vale quando bate com este campo,
@@ -59,19 +60,19 @@ export class ProximityZones {
     const report = [];
 
     this.zones.forEach((zone) => {
-      box.makeEmpty();
+      const anchors = [];
       const missing = [];
 
       zone.objects.forEach((name) => {
         const object = root.getObjectByName(name);
-        if (object) box.expandByObject(object);
+        if (object) anchors.push(box.setFromObject(object).getCenter(new THREE.Vector3()));
         else missing.push(name);
       });
 
       // Nada deste root: a zona é de outro mundo, deixa como está.
-      if (box.isEmpty()) return;
+      if (!anchors.length) return;
 
-      zone.anchor = box.getCenter(new THREE.Vector3());
+      zone.anchors = anchors;
       report.push({
         id: zone.id,
         found: zone.objects.length - missing.length,
@@ -93,17 +94,18 @@ export class ProximityZones {
     let bestDistance = Infinity;
 
     for (const zone of this.zones) {
-      if (!zone.anchor) continue;
       if (zone.world && zone.world !== this.world) continue;
 
-      const distance = this.camera.position.distanceTo(zone.anchor);
-      if (distance > zone.radius || distance >= bestDistance) continue;
+      for (const anchor of zone.anchors) {
+        const distance = this.camera.position.distanceTo(anchor);
+        if (distance > zone.radius || distance >= bestDistance) continue;
 
-      this._toZone.subVectors(zone.anchor, this.camera.position).normalize();
-      if (this._forward.dot(this._toZone) < zone.facing) continue;
+        this._toZone.subVectors(anchor, this.camera.position).normalize();
+        if (this._forward.dot(this._toZone) < zone.facing) continue;
 
-      best = zone;
-      bestDistance = distance;
+        best = zone;
+        bestDistance = distance;
+      }
     }
 
     return best;

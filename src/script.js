@@ -18,7 +18,9 @@ import { SecretRoom } from "./modules/secretRoom.js";
 import { WorldManager } from "./modules/worlds.js";
 import { RecordSleeve } from "./modules/recordSleeve.js";
 import { DiscographyShelf } from "./modules/discographyShelf.js";
-import { albums } from "./modules/albums.js";
+import { fixStudioMonitors } from "./modules/studioMonitors.js";
+import { addStudioRack } from "./modules/studioRack.js";
+import { albums, PERX_SLEEVE } from "./modules/albums.js";
 
 import Stats from "stats.js";
 
@@ -120,7 +122,6 @@ const PERX_PLACEMENT = {
   position: [0.58, 1.18, -3.11],
   spin: -0.36159, // giro em torno da vertical
   tilt: -1.53079, // -PI/2 seria perfeitamente deitado
-  trim: 0.17, // margem branca da foto do Bandcamp em volta da capa
 };
 
 /* Hasteados para nao criar objeto novo a cada frame no loop de render. */
@@ -278,7 +279,7 @@ const proximityZones = new ProximityZones(camera, [
       "VIRUS",
       "dx7",
     ],
-    radius: 1.3, // em unidades de mundo; o raycast antigo usava far = 2
+    radius: 1.6, // em unidades de mundo, ate o instrumento mais proximo
     facing: 0.35, // produto escalar minimo: ~70 graus para cada lado
     world: "main",
     modal: "studioModal",
@@ -466,14 +467,14 @@ document.getElementById("enterButton").addEventListener("click", () => {
          * de referencia aqui.
          */
 const perxSleeve = new RecordSleeve({
-          cover: "/fotos/records/perx.jpg",
+          cover: PERX_SLEEVE.image,
         }).attachTo(gltf.scene);
 
         // O tamanho sai do proprio modelo, nao de um numero copiado: se voce
         // reescalar os discos no Blender, a capa acompanha.
         perxSleeve.matchSize(gltf.scene, "advent_record");
         perxSleeve.setWorldPosition(...PERX_PLACEMENT.position);
-        perxSleeve.setTrim(PERX_PLACEMENT.trim);
+        perxSleeve.setTrim(PERX_SLEEVE.trim);
         perxSleeve.mesh.rotation.y = PERX_PLACEMENT.spin;
         perxSleeve.mesh.rotation.x = PERX_PLACEMENT.tilt;
 
@@ -481,6 +482,10 @@ const perxSleeve = new RecordSleeve({
         // Troca a estante de madeira do .glb pela de concreto, com os discos
         // do albums.js.
         new DiscographyShelf(albums).replaceIn(gltf.scene);
+
+        // O estudio: textura dos monitores, e o rack da Apollo sob a mesa.
+        fixStudioMonitors(gltf.scene);
+        addStudioRack(gltf.scene);
 
         // As paredes da galeria usam o mesmo material do quarto.
         secretRoom.applyRoomSurfaces(gltf.scene);
