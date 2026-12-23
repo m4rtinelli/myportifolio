@@ -41,6 +41,7 @@ const MONITORS = [
 const SIDE_DESK_BACK = -3.57;
 
 const CABLE_COLOR = 0x141416;
+const CABLE_RADIUS = 0.013;
 
 /* ---------- texturas ---------- */
 
@@ -195,14 +196,14 @@ function buildApollo() {
   return group;
 }
 
-function buildCable(points, radius = 0.013) {
+function buildCable(points) {
   const curve = new THREE.CatmullRomCurve3(
     points.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
     false,
     "centripetal"
   );
   return new THREE.Mesh(
-    new THREE.TubeGeometry(curve, points.length * 5, radius, 5),
+    new THREE.TubeGeometry(curve, points.length * 5, CABLE_RADIUS, 5),
     flat(CABLE_COLOR, { roughness: 0.9 })
   );
 }
@@ -216,7 +217,7 @@ function plugAt(group, index, total) {
 
 function buildCables() {
   const group = new THREE.Group();
-  const total = INSTRUMENTS.length + MONITORS.length + 1;
+  const total = INSTRUMENTS.length + MONITORS.length;
 
   /* Instrumentos: saem por trás, dobram a borda da mesa e seguem por baixo
      dela, em barriga, até o canto e o rack. */
@@ -249,7 +250,7 @@ function buildCables() {
 
   /* Monitores: descem por um furo na mesa e fazem barriga até o rack. */
   MONITORS.forEach(({ x, z }, i) => {
-    const plugZ = plugAt(group, i === 0 ? 2 : 0, total);
+    const plugZ = plugAt(group, i === 0 ? 1 : 0, total);
     const holeX = -12.5;
     throughDesk(holeX, z);
     group.add(
@@ -267,23 +268,6 @@ function buildCables() {
       )
     );
   });
-
-  // O cabo do computador, mais fino.
-  const plugZ = plugAt(group, 1, total);
-  throughDesk(-12.35, 0.62);
-  group.add(
-    buildCable(
-      [
-        [-11.8, 1.66, 0.8],
-        [-12.05, 1.55, 0.72],
-        [-12.35, DESK_TOP + 0.03, 0.62],
-        [-12.35, 1.15, 0.62],
-        [APOLLO_BACK - 0.2, APOLLO_Y + 0.02, plugZ],
-        [APOLLO_BACK - 0.05, APOLLO_Y, plugZ],
-      ],
-      0.009
-    )
-  );
 
   return group;
 }
