@@ -259,6 +259,10 @@ section {
 }
 
 @media (max-width: 600px) {
+  .info-txt {
+    width: 80dvw;
+  }
+
   #welcomeText {
     font-size: 2rem;
   }
